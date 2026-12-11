@@ -1,0 +1,253 @@
+{
+  "info": {
+    "_postman_id": "5f100552-a7d1-436e-bf92-15514c227875",
+    "name": "To-Do List REST API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60410268",
+    "_collection_link": "https://go.postman.co/collection/60410268-5f100552-a7d1-436e-bf92-15514c227875?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Tasks",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n  {\r\n    \"title\": \"Complete REST API Assignment\",\r\n    \"description\": \"Develop and test To-Do List API\",\r\n    \"isCompleted\": false,\r\n    \"isActive\": true,\r\n    \"dueDate\": \"2026-12-20\"\r\n  },\r\n  {\r\n    \"title\": \"Study React\",\r\n    \"description\": \"Practice React components and hooks\",\r\n    \"isCompleted\": false,\r\n    \"isActive\": true,\r\n    \"dueDate\": \"2026-12-22\"\r\n  },\r\n  {\r\n    \"title\": \"Complete Software Engineering Report\",\r\n    \"description\": \"Prepare the final project report\",\r\n    \"isCompleted\": true,\r\n    \"isActive\": true,\r\n    \"dueDate\": \"2026-12-15\"\r\n  },\r\n  {\r\n    \"title\": \"Practice JavaScript\",\r\n    \"description\": \"Learn JavaScript functions and arrays\",\r\n    \"isCompleted\": false,\r\n    \"isActive\": false,\r\n    \"dueDate\": \"2026-12-25\"\r\n  },\r\n  {\r\n    \"title\": \"Prepare Statistics Assignment\",\r\n    \"description\": \"Solve statistics questions\",\r\n    \"isCompleted\": true,\r\n    \"isActive\": true,\r\n    \"dueDate\": \"2026-12-18\"\r\n  },\r\n  {\r\n    \"title\": \"Update GitHub Repository\",\r\n    \"description\": \"Upload the latest project files\",\r\n    \"isCompleted\": false,\r\n    \"isActive\": false,\r\n    \"dueDate\": \"2026-12-28\"\r\n  }\r\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Active Taks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?isActive=true",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "isActive",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Inactive Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?isActive=false",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "isActive",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Fliter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?isActive=yes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "isActive",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/6b1bdc747f97320392bc1508",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "6b1bdc747f97320392bc1508"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/507f1f77bcf86cd799439011",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "507f1f77bcf86cd799439011"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Internal Server Error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/invalid123",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "invalid123"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"isCompleted\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/6b1bdc747f97320392bc1508",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "6b1bdc747f97320392bc1508"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/6b1bdc747f97320392bc1508",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "6b1bdc747f97320392bc1508"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
